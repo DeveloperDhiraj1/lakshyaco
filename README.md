@@ -2,9 +2,9 @@
 
 An AI-powered learning and mock-test platform for placement preparation, PSU recruitment, GATE, and other competitive exams.
 
-## 🚀 Key Features
+## Key Features
 
-* **AI Exam Constructor (Gemini AI):** Automated generation of highly specific technical MCQs, topic notes sheets, and step-by-step wrong answer solution walkthroughs.
+* **AI Exam Constructor :** Automated generation of highly specific technical MCQs, topic notes sheets, and step-by-step wrong answer solution walkthroughs.
 * **Proctored Anti-Cheating System:** Active visibility tab-switch tracking, right-click locking, clipboard blocking, and automated exam submits on violation thresholds.
 * **Real-time boards (Socket.io):** Top list rankings updated instantly using WebSocket broadcasts.
 * **Premium Billing (Razorpay):** Direct gateway support for mock packages purchases.
