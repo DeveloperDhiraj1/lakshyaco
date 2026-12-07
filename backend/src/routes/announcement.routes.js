@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect } = require('../middlewares/auth.middleware');
+const { authorize } = require('../middlewares/role.middleware');
+const controller = require('../controllers/announcement.controller');
+const router = express.Router();
+router.use(protect, authorize('admin', 'teacher'));
+router.get('/', controller.list);
+router.get('/courses', controller.courses);
+router.post('/', controller.create);
+module.exports = router;

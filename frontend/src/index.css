@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 43 78% 48%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 220 42% 19%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 32% 95%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 43 80% 94%;
+    --accent-foreground: 222 47% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --border: 215 24% 88%;
+    --input: 215 24% 88%;
+    --ring: 43 78% 48%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222 42% 7%;
+    --foreground: 210 30% 96%;
+    --card: 221 35% 10%;
+    --card-foreground: 210 30% 96%;
+    --popover: 221 35% 10%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 43 82% 58%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 218 35% 22%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 220 30% 14%;
+    --muted-foreground: 215 16% 68%;
+    --accent: 43 32% 18%;
+    --accent-foreground: 43 80% 88%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --border: 218 24% 22%;
+    --input: 218 24% 22%;
+    --ring: 43 82% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(circle at 8% 0%, rgba(212, 169, 67, 0.08), transparent 32rem), radial-gradient(circle at 100% 42%, rgba(22, 39, 68, 0.035), transparent 34rem);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #b98728 0%, #f0d17a 45%, #d8b052 70%, #162744 100%);
+  }
+
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.24);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  /* Legacy glass utilities — kept for unmigrated dashboard pages */
+  .glass {
+    background: hsl(var(--card) / 0.82);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+  .glass-dark {
+    background: hsl(222 42% 7% / 0.86);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border: 1px solid hsl(210 30% 96% / 0.1);
+  }
+  .glass-card {
+    @apply relative rounded-2xl border border-border bg-card shadow-soft;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(110deg, #162744 8%, #a8791d 56%, #d8ad4c 100%);
+    @apply bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px hsl(var(--primary) / 0.55);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-all duration-300 hover:bg-muted;
+  }
+
+  .card-lift {
+    @apply transition-all duration-300;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px -24px hsl(222 47% 11% / 0.25);
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-card text-card-foreground shadow-sm;
+  }
+
+  .skeleton-shimmer {
+    @apply relative overflow-hidden bg-muted;
+  }
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent);
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    animation: marquee-rtl 28s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-item {
+    flex: 0 0 auto;
+    width: min(14rem, 72vw);
+  }
+
+  .marquee-clone {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  /* ── Reusable theme-aware utilities ───────────────────────────────── */
+
+  /* Input / Select / Textarea — works in both light & dark */
+  .th-input {
+    @apply w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm
+           text-foreground placeholder:text-muted-foreground outline-none
+           transition focus:border-primary/70 focus:ring-2 focus:ring-primary/20;
+  }
+
+  /* Generic surface panel (replaces bare bg-white/[0.03..0.06]) */
+  .th-surface {
+    @apply rounded-xl border border-border bg-card/80 backdrop-blur-sm;
+  }
+
+  /* Active filter chip / tab */
+  .th-chip-active {
+    @apply bg-secondary text-secondary-foreground shadow-soft;
+  }
+
+  /* Inactive filter chip / tab */
+  .th-chip {
+    @apply border border-border bg-card text-muted-foreground
+           hover:bg-muted hover:text-foreground;
+  }
+
+  /* Small uppercase label */
+  .th-label {
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  .article-content {
+    @apply text-[15px] leading-8 text-slate-700;
+  }
+  .article-content :is(h2, h3, h4) {
+    @apply mb-3 mt-7 font-display font-bold leading-tight text-slate-900;
+  }
+  .article-content h2 { @apply text-2xl; }
+  .article-content h3 { @apply text-xl; }
+  .article-content h4 { @apply text-lg; }
+  .article-content p { @apply mb-4; }
+  .article-content ul { @apply mb-4 list-disc pl-6; }
+  .article-content ol { @apply mb-4 list-decimal pl-6; }
+  .article-content li { @apply mb-1; }
+  .article-content a { @apply font-semibold text-blue-700 underline; }
+  .article-content img { @apply my-5 h-auto max-w-full rounded-xl; }
+  .article-content table { @apply my-5 w-full border-collapse text-left text-sm; }
+  .article-content th { @apply bg-slate-100 font-bold; }
+  .article-content :is(th, td) { @apply border border-slate-300 px-3 py-2 align-top; }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .marquee-track {
+    animation-duration: 42s;
+  }
+
+  .marquee-item {
+    width: min(15rem, 76vw);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.55);
+}
+
+.card-glow {
+  position: relative;
+}
+.card-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card-glow:hover::after {
+  opacity: 0.12;
+}
+
+.exam-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-y: auto;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .notes-print, .notes-print * { visibility: visible !important; }
+  .notes-print {
+    position: absolute !important;
+    inset: 0 !important;
+    padding: 24px 32px !important;
+    background: #ffffff !important;
+    color: #1a202c !important;
+  }
+  .notes-print h1, .notes-print h2, .notes-print h3,
+  .notes-print h4, .notes-print strong { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+  .notes-print p, .notes-print li, .notes-print span { color: #334155 !important; }
+  .notes-print code, .notes-print pre {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+  .notes-print blockquote {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-left-color: #b98728 !important;
+  }
+}

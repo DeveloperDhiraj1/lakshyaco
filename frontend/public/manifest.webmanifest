@@ -1,0 +1,20 @@
+{
+  "name": "LakshyaCo",
+  "short_name": "LakshyaCo",
+  "description": "Preparation for placements, PSU recruitment, GATE and competitive exams with mock tests and study resources.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b0d12",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
