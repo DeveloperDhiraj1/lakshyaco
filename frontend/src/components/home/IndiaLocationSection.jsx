@@ -92,10 +92,10 @@ export default function IndiaLocationSection() {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div ref={mapRef} className="rounded-3xl border border-border bg-slate-50 p-3 dark:bg-slate-900/50 sm:p-5">
+      <div className="mx-auto mt-12 grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div ref={mapRef} className="rounded-3xl border border-slate-200 bg-slate-100 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-6">
           {mapData ? (
-            <div className="relative mx-auto w-full max-w-[30rem]">
+            <div className="relative mx-auto w-full max-w-[34rem]">
               <svg
                 viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
                 role="img"
@@ -111,8 +111,8 @@ export default function IndiaLocationSection() {
                       <path
                         key={properties.code || properties.name}
                         d={d}
-                        className={`${isMadhyaPradesh ? 'fill-orange-400 dark:fill-orange-500' : 'fill-slate-200 dark:fill-slate-700'} stroke-white dark:stroke-slate-900`}
-                        strokeWidth="1.25"
+                        className={`${isMadhyaPradesh ? 'fill-orange-400 dark:fill-orange-500' : 'fill-slate-300 dark:fill-slate-700'} stroke-slate-50 dark:stroke-slate-900`}
+                        strokeWidth="1.5"
                         vectorEffect="non-scaling-stroke"
                       >
                         <title>{properties.name}</title>
@@ -127,17 +127,18 @@ export default function IndiaLocationSection() {
                 className="pointer-events-none absolute inset-0 z-10"
               >
                 <span
-                  className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-orange-700 ring-4 ring-orange-500/30 dark:border-slate-950"
+                  className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-orange-700 shadow-md ring-4 ring-orange-500/30 dark:border-slate-950"
                   style={{ left: `${(mapData.marker[0] / MAP_WIDTH) * 100}%`, top: `${(mapData.marker[1] / MAP_HEIGHT) * 100}%` }}
                 />
                 <span
-                  className="absolute whitespace-nowrap rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold leading-none text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:text-xs"
+                  className="absolute flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold leading-none text-white shadow-lg sm:text-xs"
                   style={{
                     left: `${(mapData.marker[0] / MAP_WIDTH) * 100}%`,
                     top: `${(mapData.marker[1] / MAP_HEIGHT) * 100}%`,
-                    transform: 'translate(-50%, calc(-100% - 8px))'
+                    transform: 'translate(-48%, calc(-100% - 12px))'
                   }}
                 >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-orange-400" />
                   LakshyaCo EduTech – Bhopal
                 </span>
               </div>
@@ -147,7 +148,17 @@ export default function IndiaLocationSection() {
               {mapError ? 'India map preview is unavailable. Use Google Maps to view the location.' : 'Loading India map…'}
             </div>
           )}
-          <p className="mt-2 text-center text-xs text-muted-foreground">
+          <div className="mx-auto mt-3 flex max-w-[34rem] flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-slate-200 pt-3 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-3 w-3 rounded-sm bg-orange-400" />
+              Madhya Pradesh
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-3 w-3 rounded-full border-2 border-white bg-orange-700 shadow-sm ring-2 ring-orange-500/30 dark:border-slate-900" />
+              LakshyaCo EduTech
+            </span>
+          </div>
+          <p className="mt-2 text-center text-[11px] text-muted-foreground">
             Map data{' '}
             <a
               href="https://www.openstreetmap.org/copyright"
@@ -160,14 +171,15 @@ export default function IndiaLocationSection() {
           </p>
         </div>
 
-        <div className="space-y-5">
-          <p className="inline-flex items-center gap-2 rounded-full bg-orange-100 px-3 py-1.5 text-sm font-medium text-orange-800 dark:bg-orange-400/10 dark:text-orange-300">
+        <div className="space-y-6 lg:pl-2">
+          <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-800 dark:border-orange-400/20 dark:bg-orange-400/10 dark:text-orange-300">
             <Building2 className="h-4 w-4" />
             Offline Coaching Centre
           </p>
           <div>
-            <h3 className="font-heading text-2xl font-bold text-foreground">LakshyaCo EduTech</h3>
-            <p className="mt-3 flex items-start gap-2 text-base leading-7 text-muted-foreground">
+            <h3 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">LakshyaCo EduTech</h3>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Office address</p>
+            <p className="mt-2 flex items-start gap-3 text-lg leading-8 text-foreground/80">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" />
               <span>Neelbad, Bhopal, Madhya Pradesh 462044, India</span>
             </p>
@@ -176,7 +188,7 @@ export default function IndiaLocationSection() {
             href={GOOGLE_MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-primary transition hover:underline"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             View on Google Maps
             <ArrowUpRight className="h-4 w-4" />
