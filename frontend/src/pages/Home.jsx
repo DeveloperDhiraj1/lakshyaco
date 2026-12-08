@@ -27,6 +27,7 @@ import { fetchBlogs } from '../store/slices/blogSlice';
 import { fetchPublicSiteContent } from '../store/slices/siteSlice';
 import api from '../services/api';
 import MomentsGallerySection from '../components/gallery/MomentsGallerySection';
+import IndiaLocationSection from '../components/home/IndiaLocationSection';
 
 const HOME_JSONLD = {
   '@context': 'https://schema.org',
@@ -1138,6 +1139,8 @@ export default function Home() {
             <Accordion items={faqs} />
           </div>
         </section>
+
+        <IndiaLocationSection />
 
       </main>
 
