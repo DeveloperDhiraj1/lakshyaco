@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import WhatsAppContactButton from '../components/WhatsAppContactButton';
 
 // Layouts
 import StudentLayout from '../layouts/StudentLayout';
@@ -119,8 +120,9 @@ const RoleProfileRoute = () => {
 
 export default function AppRoutes() {
   return (
-    <Suspense fallback={<LazyFallback />}>
-    <Routes>
+    <>
+      <Suspense fallback={<LazyFallback />}>
+      <Routes>
       {/* Public */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
@@ -218,7 +220,9 @@ export default function AppRoutes() {
       <Route path="/teacher/announcements" element={<TeacherRoute><TeacherLayout><AnnouncementCenter role="teacher" /></TeacherLayout></TeacherRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
-    </Suspense>
+      </Routes>
+      </Suspense>
+      <WhatsAppContactButton />
+    </>
   );
 }
