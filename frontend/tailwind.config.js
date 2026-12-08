@@ -128,8 +128,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        heading: ['Space Grotesk', 'Inter', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        heading: ['Poppins', 'Inter', 'sans-serif'],
+        display: ['Poppins', 'Inter', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -60,6 +60,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.6;
     background-image: radial-gradient(circle at 8% 0%, rgba(212, 169, 67, 0.08), transparent 32rem), radial-gradient(circle at 100% 42%, rgba(22, 39, 68, 0.035), transparent 34rem);
     overflow-x: hidden;
   }
@@ -81,6 +82,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   ::selection {
