@@ -58,7 +58,7 @@ export default function CourseDetail() {
     provider: {
       '@type': 'EducationalOrganization',
       name: 'LakshyaCo',
-      sameAs: typeof window !== 'undefined' ? window.location.origin : 'https://lakshyaco.app'
+      sameAs: typeof window !== 'undefined' ? window.location.origin : 'https://lakshyaco.in'
     },
     inLanguage: course.language || 'en',
     ...(course.instructor && { instructor: { '@type': 'Person', name: course.instructor } }),

@@ -34,7 +34,7 @@ const HOME_JSONLD = {
   '@type': 'EducationalOrganization',
   name: 'LakshyaCo',
   description: 'Placement, PSU recruitment, and GATE exam preparation with focused mock tests, courses, live classes, and study resources.',
-  url: typeof window !== 'undefined' ? window.location.origin : 'https://lakshyaco.me',
+  url: typeof window !== 'undefined' ? window.location.origin : 'https://lakshyaco.in',
   sameAs: []
 };
 const fadeUp = {

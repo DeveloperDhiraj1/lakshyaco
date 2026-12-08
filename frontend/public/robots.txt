@@ -1,19 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /courses
-Allow: /courses/
-Allow: /blogs
-Allow: /blogs/
-Allow: /gallery
-Allow: /gallery/
-Allow: /live-classes
-Allow: /library
-Allow: /library/
-Allow: /scholarship
-Allow: /scholarship/
-Allow: /scholarship/register
-Allow: /exam-notifications
-
 Disallow: /login
 Disallow: /register
 Disallow: /verify
@@ -44,4 +30,4 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://lakshyaco.me/sitemap.xml
+Sitemap: https://lakshyaco.in/sitemap.xml

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'LakshyaCo';
-const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://lakshyaco.me').replace(/\/$/, '');
+const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://lakshyaco.in').replace(/\/$/, '');
 const DEFAULT_DESCRIPTION = 'LakshyaCo helps students prepare for placements, PSU recruitment, GATE and competitive exams with mock tests, courses, live classes and study material.';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.png`;
 

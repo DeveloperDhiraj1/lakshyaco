@@ -56,7 +56,7 @@ export default function GalleryEvent() {
 
   return (
     <PublicPageShell contentClassName="pt-20 sm:pt-24">
-      {event && <Seo title={`${event.title} | LakshyaCo Moments`} description={event.shortDescription || `Photos and moments from ${event.title} at LakshyaCo.`} image={event.coverImage?.url} canonical={`https://lakshyaco.me/gallery/${event.slug}`} type="article" jsonLd={{ '@context': 'https://schema.org', '@type': 'Event', name: event.title, description: event.shortDescription || event.description, startDate: event.eventDate, image: photos.map((photo) => photo.url), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', organizer: { '@type': 'Organization', name: 'LakshyaCo', url: 'https://lakshyaco.me' } }} />}
+      {event && <Seo title={`${event.title} | LakshyaCo Moments`} description={event.shortDescription || `Photos and moments from ${event.title} at LakshyaCo.`} image={event.coverImage?.url} canonical={`https://lakshyaco.in/gallery/${event.slug}`} type="article" jsonLd={{ '@context': 'https://schema.org', '@type': 'Event', name: event.title, description: event.shortDescription || event.description, startDate: event.eventDate, image: photos.map((photo) => photo.url), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', organizer: { '@type': 'Organization', name: 'LakshyaCo', url: 'https://lakshyaco.in' } }} />}
       {!event && <Seo title="LakshyaCo Event Gallery" description="Explore moments from LakshyaCo learning events and community activities." noindex />}
 
       <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">

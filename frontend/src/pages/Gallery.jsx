@@ -93,7 +93,7 @@ export default function Gallery() {
 
   return (
     <PublicPageShell contentClassName="pt-20 sm:pt-24">
-      <Seo title="Events & Moments Gallery | LakshyaCo" description="Explore LakshyaCo events, student achievements, learning activities and community moments." canonical="https://lakshyaco.me/gallery" />
+      <Seo title="Events & Moments Gallery | LakshyaCo" description="Explore LakshyaCo events, student achievements, learning activities and community moments." canonical="https://lakshyaco.in/gallery" />
       <main className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <section className="relative overflow-hidden rounded-[2rem] border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50 px-6 py-10 shadow-sm sm:px-10 sm:py-14">
           <div className="pointer-events-none absolute -right-14 -top-24 h-72 w-72 rounded-full bg-emerald-100/65 blur-3xl" />
