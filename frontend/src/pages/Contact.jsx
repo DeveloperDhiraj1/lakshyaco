@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Clock, Send, Loader2, Linkedin, Github } from 'lucide-react';
+import { Mail, MapPin, Clock, Send, Loader2, Linkedin, Github, Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import SiteHeader from '../components/SiteHeader';
 import LakshyaCoFooter from '../components/LakshyaCoFooter';
@@ -29,7 +29,7 @@ export default function Contact() {
     const message = String(formData.get('message') || '').trim();
     const body = `Name: ${firstName} ${lastName}\nEmail: ${email}\n\n${message}`;
 
-    window.location.href = `mailto:dhirajsingh13758@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:lakshyaco198@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setLoading(false);
     dispatch(addToast({ message: 'Your email app has been opened. Please send the prepared message to contact us.', type: 'info' }));
   };
@@ -90,8 +90,14 @@ export default function Contact() {
                   <div className="rounded-full bg-orange-50 p-3 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"><Mail className="h-5 w-5" /></div>
                   <div>
                     <p className="font-medium">Email Support</p>
-                    <p className="text-sm text-muted-foreground">dhirajsingh13758@gmail.com</p>
-                    <p className="text-sm text-muted-foreground">dhirajsingh26206@gmail.com</p>
+                    <a href="mailto:lakshyaco198@gmail.com" className="text-sm text-muted-foreground hover:underline">lakshyaco198@gmail.com</a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="rounded-full bg-orange-50 p-3 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"><Phone className="h-5 w-5" /></div>
+                  <div>
+                    <p className="font-medium">Phone Support</p>
+                    <a href="tel:+919685957292" className="text-sm text-muted-foreground hover:underline">96859 57292</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -106,8 +112,8 @@ export default function Contact() {
                   <div className="rounded-full bg-orange-50 p-3 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"><MapPin className="h-5 w-5" /></div>
                   <div>
                     <p className="font-medium">Office Location</p>
-                    <p className="text-sm text-muted-foreground">LakshyaCo HQ</p>
-                    <p className="text-sm text-muted-foreground">Begusarai, Bihar - 851129</p>
+                    <p className="text-sm text-muted-foreground">LakshyaCo EduTech</p>
+                    <p className="text-sm text-muted-foreground">Neelbad, Bhopal, Madhya Pradesh 462044</p>
                   </div>
                 </div>
               </div>
@@ -115,8 +121,8 @@ export default function Contact() {
 
             <GlassCard className="overflow-hidden !p-0">
               <iframe
-                title="LakshyaCo office location in Begusarai, Bihar"
-                src="https://www.google.com/maps?q=Begusarai%2C%20Bihar%20851129&output=embed"
+                title="LakshyaCo EduTech office location in Neelbad, Bhopal"
+                src="https://www.google.com/maps?q=LakshyaCo%20EduTech%2C%20Neelbad%2C%20Bhopal%2C%20Madhya%20Pradesh%20462044&output=embed"
                 className="h-48 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

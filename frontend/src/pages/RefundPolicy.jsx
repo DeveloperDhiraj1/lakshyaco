@@ -47,7 +47,7 @@ export default function RefundPolicy() {
             <p>Approved refunds are processed within 5-7 business days and will be credited back to the original payment method used during purchase.</p>
 
             <h2>7. Requesting a Refund</h2>
-            <p>To request a refund under the eligible criteria, please email our support team at <strong>dhirajsingh13758@gmail.com</strong> with your registered email ID and the invoice number.</p>
+            <p>To request a refund under the eligible criteria, please email our support team at <strong>lakshyaco198@gmail.com</strong> with your registered email ID and the invoice number.</p>
           </GlassCard>
         </motion.div>
       </main>

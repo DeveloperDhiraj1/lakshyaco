@@ -10,6 +10,12 @@ import {
 
   Linkedin,
 
+  Mail,
+
+  MapPin,
+
+  Phone,
+
   X,
 
   Youtube,
@@ -72,7 +78,7 @@ function SocialIconLink({ href, label, children }) {
 
       aria-label={label}
 
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:bg-accent hover:text-secondary dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-primary/30 dark:hover:bg-primary/10 dark:hover:text-primary"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-400/50 hover:bg-slate-800 hover:text-orange-400"
 
     >
 
@@ -98,13 +104,13 @@ export default function LakshyaCoFooter() {
 
       transition={{ duration: 0.35, ease: "easeOut" }}
 
-      className="w-full border-t border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-slate-950 dark:text-white"
+      className="w-full border-t border-slate-800 bg-black text-white"
 
     >
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
 
           <div className="space-y-4">
 
@@ -122,7 +128,7 @@ export default function LakshyaCoFooter() {
 
               <div className="leading-tight">
 
-                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-muted-foreground">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-slate-400">
 
                   LakshyaCo
 
@@ -136,7 +142,7 @@ export default function LakshyaCoFooter() {
 
 
 
-            <p className="max-w-sm text-sm leading-6 text-muted-foreground">
+            <p className="max-w-sm text-sm leading-6 text-slate-400">
 
               Mock tests, courses, live classes, and curated learning for
 
@@ -152,7 +158,7 @@ export default function LakshyaCoFooter() {
 
             <h3 className="font-heading text-sm font-semibold tracking-tight">Platform</h3>
 
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm text-slate-400">
 
               {footerColumns.platform.map((item) => (
 
@@ -162,7 +168,7 @@ export default function LakshyaCoFooter() {
 
                     to={item.to}
 
-                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-secondary hover:underline dark:hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-orange-400 hover:underline"
 
                   >
 
@@ -184,7 +190,7 @@ export default function LakshyaCoFooter() {
 
             <h3 className="font-heading text-sm font-semibold tracking-tight">Company</h3>
 
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm text-slate-400">
 
               {footerColumns.company.map((item) => (
 
@@ -194,7 +200,7 @@ export default function LakshyaCoFooter() {
 
                     to={item.to}
 
-                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-secondary hover:underline dark:hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-orange-400 hover:underline"
 
                   >
 
@@ -216,7 +222,7 @@ export default function LakshyaCoFooter() {
 
             <h3 className="font-heading text-sm font-semibold tracking-tight">Legal & Support</h3>
 
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm text-slate-400">
 
               {footerColumns.legal.map((item) => (
 
@@ -226,7 +232,7 @@ export default function LakshyaCoFooter() {
 
                     to={item.to}
 
-                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-secondary hover:underline dark:hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-lg transition hover:text-orange-400 hover:underline"
 
                   >
 
@@ -242,15 +248,37 @@ export default function LakshyaCoFooter() {
 
           </div>
 
+          <div className="space-y-3">
+            <h3 className="font-heading text-sm font-semibold tracking-tight">Contact</h3>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li>
+                <a href="mailto:lakshyaco198@gmail.com" className="inline-flex items-start gap-2 transition hover:text-orange-400">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span className="break-all">lakshyaco198@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919685957292" className="inline-flex items-center gap-2 transition hover:text-orange-400">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  96859 57292
+                </a>
+              </li>
+              <li>
+                <a href="https://www.google.com/maps/search/?api=1&query=LakshyaCo%20EduTech%2C%20Neelbad%2C%20Bhopal%2C%20Madhya%20Pradesh%20462044" target="_blank" rel="noreferrer" className="inline-flex items-start gap-2 transition hover:text-orange-400">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>LakshyaCo EduTech, Neelbad, Bhopal, Madhya Pradesh 462044</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
         </div>
 
-
-
-        <div className="mt-12 border-t border-border pt-6">
+        <div className="mt-12 border-t border-slate-800 pt-6">
 
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-slate-400">
 
               © {new Date().getFullYear()} LakshyaCo. All rights reserved.
 
@@ -288,7 +316,7 @@ export default function LakshyaCoFooter() {
 
 
 
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-slate-400">
 
               Made with <span className="text-destructive">❤️</span> in India
 
@@ -297,6 +325,18 @@ export default function LakshyaCoFooter() {
           </div>
 
         </div>
+
+        <p className="mt-4 text-center text-xs text-slate-500">
+          Website developed by{" "}
+          <a
+            href="https://studynexus.me/digital-solutions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 transition hover:text-orange-400"
+          >
+            StudyNexus Digital
+          </a>
+        </p>
 
       </div>
 

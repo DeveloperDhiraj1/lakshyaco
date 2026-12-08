@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
 
             <h2>9. Contact Information</h2>
             <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
-            <p><strong>Email:</strong> dhirajsingh13758@gmail.com</p>
+            <p><strong>Email:</strong> lakshyaco198@gmail.com</p>
           </GlassCard>
         </motion.div>
       </main>

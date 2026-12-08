@@ -51,7 +51,7 @@ export default function Terms() {
             <p>LakshyaCo is an educational tool. We do not guarantee success in competitive exams. We are not liable for any indirect, incidental, or consequential damages resulting from your use of the platform.</p>
 
             <h2>10. Contact</h2>
-            <p>For questions regarding these terms, please contact us at dhirajsingh13758@gmail.com.</p>
+            <p>For questions regarding these terms, please contact us at lakshyaco198@gmail.com.</p>
           </GlassCard>
         </motion.div>
       </main>
