@@ -12,6 +12,7 @@ import TeacherLayout from '../layouts/TeacherLayout';
 // being downloaded by visitors opening the landing page.
 const Home = lazy(() => import('../pages/Home'));
 const Login = lazy(() => import('../pages/Login'));
+const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const Register = lazy(() => import('../pages/Register'));
 const VerifyEmail = lazy(() => import('../pages/VerifyEmail'));
 const Blogs = lazy(() => import('../pages/Blogs'));
@@ -126,6 +127,7 @@ export default function AppRoutes() {
       {/* Public */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/register" element={<Register />} />
       <Route path="/verify" element={<VerifyEmail />} />
       <Route path="/blogs" element={<Blogs />} />
