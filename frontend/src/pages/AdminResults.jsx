@@ -7,8 +7,7 @@ import {
   X, CheckCircle2, XCircle, Clock, Award, Target
 } from 'lucide-react';
 import GlassCard from '../components/ui/GlassCard';
-
-const DEFAULT_AVATAR = 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 
 export default function AdminResults() {
   const dispatch = useDispatch();
@@ -117,7 +116,7 @@ export default function AdminResults() {
                   <tr key={r._id} className="text-slate-600 dark:text-slate-300 hover:bg-white/[0.03]">
                     <td className="px-6 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={r.user?.profileImage || DEFAULT_AVATAR} alt="" onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
+                        <img src={getAvatarSrc(r.user?.profileImage)} alt="" onError={handleAvatarError}
                           className="h-8 w-8 rounded-lg object-cover ring-1 ring-white/10" />
                         <div>
                           <p className="font-semibold text-slate-900 dark:text-white">{r.user?.name || '—'}</p>

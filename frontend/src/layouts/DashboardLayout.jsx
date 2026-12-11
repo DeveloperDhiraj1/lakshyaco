@@ -10,10 +10,9 @@ import {
 import AnimatedBackground from '../components/ui/AnimatedBackground';
 import Seo from '../components/Seo';
 import { cn } from '../lib/utils';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 import logo from '../assets/logo.png';
 import NotificationBell from '../components/NotificationBell';
-
-const DEFAULT_AVATAR = 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png';
 
 export default function DashboardLayout({ children, sidebarTitle = 'Dashboard', sidebarLinks = [], calmBackground = false }) {
   const { user } = useSelector((state) => state.auth);
@@ -78,9 +77,9 @@ export default function DashboardLayout({ children, sidebarTitle = 'Dashboard', 
         <div className="flex items-center gap-3">
           <div className="relative">
             <img
-              src={user?.profileImage || DEFAULT_AVATAR}
+              src={getAvatarSrc(user?.profileImage)}
               alt={user?.name}
-              onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
+              onError={handleAvatarError}
               className="h-10 w-10 rounded-lg object-cover ring-1 ring-border"
             />
             <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-card" />
@@ -210,8 +209,8 @@ export default function DashboardLayout({ children, sidebarTitle = 'Dashboard', 
                 className="ml-1 hidden items-center gap-2 rounded-xl border border-border bg-muted/50 px-3 py-1.5 text-sm text-foreground hover:bg-muted md:flex"
               >
                 <img
-                  src={user?.profileImage || DEFAULT_AVATAR}
-                  onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
+                  src={getAvatarSrc(user?.profileImage)}
+                  onError={handleAvatarError}
                   className="h-6 w-6 rounded-md object-cover"
                   alt=""
                 />

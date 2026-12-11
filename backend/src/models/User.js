@@ -89,7 +89,7 @@ const UserSchema = new mongoose.Schema({
   },
   profileImage: {
     type: String,
-    default: 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png'
+    default: '/images/default-avatar.svg'
   },
   testsAttempted: {
     type: Number,

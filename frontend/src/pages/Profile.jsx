@@ -10,6 +10,7 @@ import {
   Trophy, BookOpen, CreditCard
 } from 'lucide-react';
 import GlassCard from '../components/ui/GlassCard';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 
 export default function Profile() {
   const dispatch = useDispatch();
@@ -77,8 +78,9 @@ export default function Profile() {
             <div className="relative shrink-0">
               <div className="absolute inset-0 rounded-2xl bg-orange-400/25 blur-lg" />
               <img
-                src={profile?.profileImage}
+                src={getAvatarSrc(profile?.profileImage)}
                 alt={profile?.name}
+                onError={handleAvatarError}
                 className="relative h-28 w-28 rounded-2xl object-cover ring-2 ring-white/10"
               />
               <label className="absolute -bottom-2 -right-2 cursor-pointer rounded-xl bg-gradient-primary p-2 shadow-sm transition hover:scale-110">

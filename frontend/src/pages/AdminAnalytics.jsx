@@ -10,9 +10,9 @@ import {
   BarChart3, Loader2, RefreshCw, TrendingUp, Users, IndianRupee, Award, Activity
 } from 'lucide-react';
 import GlassCard from '../components/ui/GlassCard';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 
 const PIE_COLORS = ['#3b82f6', '#a855f7', '#22d3ee', '#ec4899', '#f59e0b', '#10b981'];
-const DEFAULT_AVATAR = 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png';
 
 const TOOLTIP_STYLE = {
   background: 'hsl(var(--card))',
@@ -189,7 +189,7 @@ export default function AdminAnalytics() {
                     <td className="px-4 py-3 font-bold text-muted-foreground">#{i + 1}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={u.profileImage || DEFAULT_AVATAR} alt="" onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
+                        <img src={getAvatarSrc(u.profileImage)} alt="" onError={handleAvatarError}
                           className="h-8 w-8 rounded-lg object-cover ring-1 ring-border" />
                         <div>
                           <p className="font-semibold text-foreground">{u.name}</p>

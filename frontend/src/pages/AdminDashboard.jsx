@@ -13,6 +13,7 @@ import GlassCard from '../components/ui/GlassCard';
 import GradientButton from '../components/ui/GradientButton';
 import AnimatedCounter from '../components/ui/AnimatedCounter';
 import { EXAM_CATEGORIES, examCategoryLabel } from '../constants/categories';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 
 const EXAM_CATEGORY_OPTIONS = EXAM_CATEGORIES.map((c) => ({ val: c.slug, label: c.label }));
 
@@ -425,7 +426,7 @@ export default function AdminDashboard() {
                         <tr key={u._id} className="text-slate-600 transition hover:bg-orange-50/50 dark:text-slate-300 dark:hover:bg-white/[0.03]">
                           <td className="px-6 py-3">
                             <div className="flex items-center gap-3">
-                              <img src={u.profileImage} alt="" onError={(e) => { e.target.src = 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png'; }}
+                              <img src={getAvatarSrc(u.profileImage)} alt="" onError={handleAvatarError}
                                 className="h-9 w-9 rounded-lg object-cover ring-1 ring-white/10" />
                               <div>
                                 <p className="font-semibold text-slate-900 dark:text-white">{u.name}</p>

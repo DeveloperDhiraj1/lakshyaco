@@ -8,8 +8,8 @@ import {
 } from 'lucide-react';
 import GlassCard from '../components/ui/GlassCard';
 import AnimatedCounter from '../components/ui/AnimatedCounter';
+import { getAvatarSrc, handleAvatarError } from '../lib/avatar';
 
-const DEFAULT_AVATAR = 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png';
 const STATUS_TABS = [
   { key: '', label: 'All' },
   { key: 'active', label: 'Active' },
@@ -122,7 +122,7 @@ export default function AdminSubscriptions() {
                   <tr key={s._id} className="text-slate-600 dark:text-slate-300 hover:bg-white/[0.03]">
                     <td className="px-6 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={s.user?.profileImage || DEFAULT_AVATAR} alt="" onError={(e) => { e.target.src = DEFAULT_AVATAR; }}
+                        <img src={getAvatarSrc(s.user?.profileImage)} alt="" onError={handleAvatarError}
                           className="h-8 w-8 rounded-lg object-cover ring-1 ring-white/10" />
                         <div>
                           <p className="font-semibold text-slate-900 dark:text-white">{s.user?.name || '—'}</p>

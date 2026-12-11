@@ -20,7 +20,7 @@ const LiveClassSchema = new mongoose.Schema({
   },
   instructorAvatar: {
     type: String,
-    default: 'https://res.cloudinary.com/mock-cloud/image/upload/v1/default-avatar.png'
+    default: '/images/default-avatar.svg'
   },
   teacher: {
     type: mongoose.Schema.Types.ObjectId,
