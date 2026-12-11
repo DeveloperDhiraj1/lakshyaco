@@ -4,6 +4,92 @@ const fs = require('fs');
 const cloudinary = require('cloudinary').v2;
 const logger = require('../utils/logger');
 
+const SENSITIVE_LOG_FIELD = /authorization|auth|cookie|password|username|api[_-]?key|api[_-]?secret|signature|token|credential|file|buffer|source/i;
+const REDACTED = '[REDACTED]';
+
+const sanitizeCloudinaryLogValue = (value, fieldName = '') => {
+  if (SENSITIVE_LOG_FIELD.test(fieldName)) return REDACTED;
+  if (Buffer.isBuffer(value)) return '[binary data omitted]';
+  if (typeof value === 'string') {
+    return [process.env.CLOUDINARY_API_KEY, process.env.CLOUDINARY_API_SECRET]
+      .filter((secret) => typeof secret === 'string' && secret.length >= 8)
+      .reduce((safeValue, secret) => safeValue.split(secret).join(REDACTED), value);
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) => sanitizeCloudinaryLogValue(entry));
+  }
+  if (value && typeof value === 'object') {
+    return Object.entries(value).reduce((safeObject, [key, entry]) => {
+      safeObject[key] = sanitizeCloudinaryLogValue(entry, key);
+      return safeObject;
+    }, {});
+  }
+  return value;
+};
+
+const getResponseHeader = (headers, name) => {
+  if (typeof headers?.get === 'function') return headers.get(name);
+  const key = Object.keys(headers || {}).find((headerName) => headerName.toLowerCase() === name.toLowerCase());
+  return key ? headers[key] : null;
+};
+
+const getUploadFileDiagnostics = (file) => {
+  let stat = null;
+  let statError = null;
+  if (file?.path) {
+    try {
+      stat = fs.statSync(file.path);
+    } catch (error) {
+      statError = error.code || error.name || 'File metadata unavailable';
+    }
+  }
+  return {
+    inputSource: file?.path ? 'disk-path' : Buffer.isBuffer(file?.buffer) ? 'buffer' : 'unknown',
+    fileExists: Boolean(stat?.isFile()),
+    fileSizeBytes: stat?.size ?? file?.size ?? null,
+    mimeType: file?.mimetype || null,
+    extension: path.extname(file?.originalname || file?.path || '').toLowerCase() || null,
+    bufferProvided: Buffer.isBuffer(file?.buffer),
+    fileStatError: statError
+  };
+};
+
+const getCloudinaryFailureDiagnostics = (error, file, uploadOptions) => {
+  const response = error?.response || error?.httpResponse || error?.res;
+  const headers = response?.headers || error?.headers || error?.responseHeaders || null;
+  const responseBody = response?.data ?? response?.body ?? error?.responseBody ?? error?.body ?? null;
+  const xCldError = getResponseHeader(headers, 'x-cld-error') || error?.xCldError || null;
+
+  return {
+    cloudinaryError: {
+      message: sanitizeCloudinaryLogValue(error?.message),
+      http_code: error?.http_code ?? response?.statusCode ?? response?.status ?? null,
+      name: error?.name || null,
+      nestedMessage: sanitizeCloudinaryLogValue(error?.error?.message ?? null),
+      nestedError: sanitizeCloudinaryLogValue(error?.error ?? null)
+    },
+    cloudinaryResponse: {
+      available: Boolean(response || headers || responseBody !== null),
+      source: response || headers || responseBody !== null ? 'error-object' : 'not-exposed-by-sdk',
+      statusCode: response?.statusCode ?? response?.status ?? error?.http_code ?? null,
+      statusMessage: response?.statusMessage ?? response?.statusText ?? null,
+      headersAvailable: Boolean(headers),
+      headers: sanitizeCloudinaryLogValue(headers),
+      bodyAvailable: responseBody !== null,
+      body: sanitizeCloudinaryLogValue(responseBody),
+      xCldError: sanitizeCloudinaryLogValue(xCldError)
+    },
+    upload: {
+      authentication: 'signed',
+      uploadPresetConfigured: Boolean(uploadOptions.upload_preset),
+      resourceType: uploadOptions.resource_type,
+      folder: uploadOptions.folder,
+      transformation: uploadOptions.transformation,
+      file: getUploadFileDiagnostics(file)
+    }
+  };
+};
+
 // Local uploads directory initialization
 const localUploadsDir = path.join(__dirname, '../../uploads');
 if (!fs.existsSync(localUploadsDir)) {
@@ -184,20 +270,22 @@ const uploadImageAsset = async (file, req, folder = 'lakshyaco/events') => {
     };
   }
 
+  const uploadOptions = {
+    folder,
+    resource_type: 'image',
+    transformation: [
+      { width: 2000, height: 2000, crop: 'limit' },
+      { quality: 'auto' }
+    ]
+  };
+
   try {
-    const result = await cloudinary.uploader.upload(file.path, {
-      folder,
-      resource_type: 'image',
-      transformation: [
-        { width: 2000, height: 2000, crop: 'limit' },
-        { quality: 'auto' }
-      ]
-    });
+    const result = await cloudinary.uploader.upload(file.path, uploadOptions);
     if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
     return { url: result.secure_url, publicId: result.public_id };
   } catch (error) {
-    logger.error('Cloudinary event image upload failed: %O', error);
-    throw new Error('Image upload failed. Please check Cloudinary configuration and try again.');
+    logger.error('Cloudinary event image upload failed', getCloudinaryFailureDiagnostics(error, file, uploadOptions));
+    throw error;
   }
 };
 
